@@ -1,0 +1,25 @@
+/* Blank adaptation of the Nerfies research project page. */
+html { background: #fff; }
+body { color: #363636; font-family: "Noto Sans", Arial, sans-serif; }
+[hidden] { display: none !important; }
+.hero-body { padding: 4rem 1.5rem 2rem; }
+.publication-title { font-family: "Google Sans", Arial, sans-serif; line-height: 1.15; overflow-wrap: anywhere; }
+.publication-authors { font-family: "Google Sans", Arial, sans-serif; color: #555; margin-top: 1.5rem; }
+.publication-links { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.publication-links .button[disabled] { opacity: 1; background: #363636; color: #fff; }
+.section { padding: 2.75rem 1.5rem; }
+.section.teaser { padding-top: .75rem; }
+.section .title { margin-bottom: 1.75rem; }
+.media-placeholder { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; width: 100%; background: #fafafa; border: 1px dashed #c7c7c7; border-radius: 10px; color: #686868; font-size: 1rem; }
+.figure-placeholder { aspect-ratio: 2 / 1; }
+.abstract-content { max-width: 800px; margin: 0 auto; line-height: 1.8; }
+.placeholder-text { text-align: center; color: #686868; padding: 1rem 0; }
+video, img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 10px; }
+.footer { margin-top: 2rem; padding: 2rem 1.5rem; background: #fafafa; font-size: .875rem; line-height: 1.7; }
+.footer a { color: #216aa5; text-decoration: underline; }
+@media (max-width: 768px) {
+  .hero-body { padding-top: 3rem; }
+  .publication-title.title.is-1 { font-size: 2.25rem; }
+  .section .title.is-2 { font-size: 1.75rem; }
+  .section { padding-top: 2rem; padding-bottom: 2rem; }
+}
