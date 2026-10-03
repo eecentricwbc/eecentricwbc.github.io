@@ -1,0 +1,86 @@
+{
+  "video": {
+    "type": "video/mp4",
+    "filename": "supplementary_compact_v3.mp4",
+    "bytes": 17307236,
+    "sha256": "770556f07441fc519f717b92fc3f554c3d18f8087e550e9d54f7e5e73505519e",
+    "chunks": [
+      {
+        "url": "./static/media/video/part-01.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/video/part-02.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/video/part-03.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/video/part-04.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/video/part-05.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/video/part-06.bin",
+        "bytes": 2307236
+      }
+    ]
+  },
+  "hardware": {
+    "type": "application/zip",
+    "filename": "C1-hardware.zip",
+    "bytes": 31137056,
+    "sha256": "09a165d645f53ee22948c35c2a9c0c25d5f110f570a4127e559c413aa8391c94",
+    "chunks": [
+      {
+        "url": "./static/media/hardware/part-01.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-02.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-03.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-04.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-05.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-06.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-07.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-08.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-09.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-10.bin",
+        "bytes": 3000000
+      },
+      {
+        "url": "./static/media/hardware/part-11.bin",
+        "bytes": 1137056
+      }
+    ]
+  }
+}

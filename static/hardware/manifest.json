@@ -1,0 +1,237 @@
+[
+  {
+    "file": "CMU-C2.SLDASM",
+    "bytes": 6847533,
+    "sha256": "0c80c2bb1535c35681c2044aa0ea502aa75a0928715150bda40ffe40541e95ff"
+  },
+  {
+    "file": "GPS座.SLDPRT",
+    "bytes": 114738,
+    "sha256": "9f03fce2faacd137f524cad01e9b352c4a294788eb652bb5cea0220248102130"
+  },
+  {
+    "file": "HY3115.SLDPRT",
+    "bytes": 115392,
+    "sha256": "613607d047903e30118329ecc5841ce5a2bad9affde72972c788b30e5f6b8de1"
+  },
+  {
+    "file": "M3-10.SLDPRT",
+    "bytes": 74293,
+    "sha256": "25c6d8466f8e37373d9e6154d543c67c9eb10014846d2f78b6caa3225c667f9c"
+  },
+  {
+    "file": "PIX6c飞控.SLDPRT",
+    "bytes": 96130,
+    "sha256": "167af4bf67db0d3a3c1fc69ec336e2ed2aaa0d8864c9cdb374b04e3f4dd5be50"
+  },
+  {
+    "file": "PIX支座.SLDPRT",
+    "bytes": 172967,
+    "sha256": "67b73785127295e9757783cc6ed60575a29afc1b10fd528fb8cff9888f561a5e"
+  },
+  {
+    "file": "arm(1).STEP",
+    "bytes": 3199055,
+    "sha256": "af0cb9790828ba4b24f759594c2dbf073c6ad49e6abf742aafe882280e5a2faa"
+  },
+  {
+    "file": "arm.SLDASM",
+    "bytes": 2209169,
+    "sha256": "15e0a93284ca542d02b15fd3311d3fadb2fcb6dc6aa37660a52437c4ba9f1ee8"
+  },
+  {
+    "file": "mid-360-asm.SLDASM",
+    "bytes": 9912346,
+    "sha256": "d1f85256602e64a8446b60d8adfb960f718f7075716164cdc11117ee7ba12333"
+  },
+  {
+    "file": "mid-360-asm.stp",
+    "bytes": 8030891,
+    "sha256": "b93e9b51282ed319b6aa755e76a132c0eb03306da5f3b9676bcabf2e2ae25f02"
+  },
+  {
+    "file": "tof.SLDPRT",
+    "bytes": 70880,
+    "sha256": "9233b55d8a6ba4b19538a205a6fd401a3016617c66fcd9ac78565d1bd8ddef32"
+  },
+  {
+    "file": "tof底座.SLDPRT",
+    "bytes": 145708,
+    "sha256": "12832282b0e572038c5e6ad6e33d409ef4a95fc1e895574017bf5cec065c981d"
+  },
+  {
+    "file": "yunque-intel_nuc.SLDPRT",
+    "bytes": 137896,
+    "sha256": "614998c790f70618a408c58b4ec4dc261ac1b951249a5f315e9e9fab74e668d1"
+  },
+  {
+    "file": "保护圈5.SLDPRT",
+    "bytes": 190024,
+    "sha256": "18901d7f97e2f6dde07dcde5824dc7faf0b7717441bf7a3035a3aa29ce8debe4"
+  },
+  {
+    "file": "保护圈碳板.SLDPRT",
+    "bytes": 468900,
+    "sha256": "20b8cc9c2f7f592fcd8004bbf1433e0708106e0aaea96a29d4c3bffaaf2b2474"
+  },
+  {
+    "file": "光流座.SLDPRT",
+    "bytes": 167504,
+    "sha256": "2f4c5804009638f552d48755db49e8148b1931c1de650b23dd7042a5ac58f9ff"
+  },
+  {
+    "file": "前支撑.SLDPRT",
+    "bytes": 147580,
+    "sha256": "ab1dee6fde2e91fddbe9d058218de18ba5a5f915449e52834be404bcc7033dc1"
+  },
+  {
+    "file": "加强筋.SLDPRT",
+    "bytes": 152026,
+    "sha256": "f718dd24546cea6669f61f727bc8d37fa552a69d5fead0f862ec327591e740b7"
+  },
+  {
+    "file": "右侧垫块-6.SLDPRT",
+    "bytes": 78518,
+    "sha256": "9ccd8f2de43f12486ebdf9d4469818a65fe2dba59eee6056bcab6b7b46d847da"
+  },
+  {
+    "file": "夹块.SLDPRT",
+    "bytes": 110518,
+    "sha256": "1ee0f503e255ab4d3353eeb52f0f1b3aee2ca881bbdb2417fc45e169369de78e"
+  },
+  {
+    "file": "定位销.SLDPRT",
+    "bytes": 85073,
+    "sha256": "7965372402274de111c668da50911b3e48195e4bea43f64814346f5d48455507"
+  },
+  {
+    "file": "左侧垫块-9.SLDPRT",
+    "bytes": 79130,
+    "sha256": "34b69243b40cb0f34df51c140372786ca264ade4c794f2ccd7944cb34fb8d534"
+  },
+  {
+    "file": "机匣.SLDASM",
+    "bytes": 519635,
+    "sha256": "e6198366f639ab3921547200aa96d173b4e5e559eaa5162317e4eb9a9c1152fd"
+  },
+  {
+    "file": "机架2-2.SLDPRT",
+    "bytes": 983403,
+    "sha256": "2db2a3b0bda185b398ec04373751e30bb89ae23e63fb176011ba6dbd4816966b"
+  },
+  {
+    "file": "机架2.SLDPRT",
+    "bytes": 940397,
+    "sha256": "9da4d38c86600b2482bf7f157ce72bdaa47bc08e411ade4242ce005d1141b895"
+  },
+  {
+    "file": "机架3.SLDPRT",
+    "bytes": 329408,
+    "sha256": "5fe539ccdf4098cfd432c7274ff19a8939722fe74ac6860d356f26ec6fa2538a"
+  },
+  {
+    "file": "机臂支撑.SLDPRT",
+    "bytes": 850001,
+    "sha256": "01bb1977c5ef548a9710462e4819c7f68bb62e953b0cccd98162e5c772bc4699"
+  },
+  {
+    "file": "机臂支撑2.SLDPRT",
+    "bytes": 880281,
+    "sha256": "adf2561cf578135972411f13e61d4e0f156692c73975c6af3bb53a6b7c630179"
+  },
+  {
+    "file": "机身板.SLDPRT",
+    "bytes": 552372,
+    "sha256": "d138bd8b546790650c9a06c1999e0c73eadac742d000f4440768539a691e704e"
+  },
+  {
+    "file": "机身板2.SLDPRT",
+    "bytes": 431055,
+    "sha256": "fa5b3c298d6a906f8d786806accd6f6584d2cf7e456844c8db0cd250c5f0bd7b"
+  },
+  {
+    "file": "桨保垫圈.SLDPRT",
+    "bytes": 65367,
+    "sha256": "9dfeb879c3630174d38ff4ea212b31218e85f19dd29eb8ffcda813d2d1c7809a"
+  },
+  {
+    "file": "桨保支撑.SLDPRT",
+    "bytes": 104460,
+    "sha256": "d803df57176887f0ff07fc2bd8c80408004445ca5fa3ddfd56fd49b98e4b5be1"
+  },
+  {
+    "file": "桨保支撑柱.SLDASM",
+    "bytes": 43979,
+    "sha256": "01bc9d6cc19567cb2c4d3c94f4bc20e1f4f621f41d3f992ccdc5363ce78fe889"
+  },
+  {
+    "file": "电机座.SLDPRT",
+    "bytes": 344476,
+    "sha256": "38a4fac89af883022450e531c1246f825302d3ac96fa4a177940c90544a405d6"
+  },
+  {
+    "file": "电池.SLDPRT",
+    "bytes": 65975,
+    "sha256": "77ee1a0dbbdd03cb42a1d8fbbcd009ae2cbc9d290a039d3fad55254fdce1d241"
+  },
+  {
+    "file": "电池座.SLDPRT",
+    "bytes": 237573,
+    "sha256": "f9e5780125ce24a193f98ce66d79679fb60b6f0d62dec6fe1439e850f9742620"
+  },
+  {
+    "file": "覆板.SLDPRT",
+    "bytes": 250546,
+    "sha256": "d024d3e2c9a05c67f085a7bd120a7e4e38fd246c4dc5022be3fdd34a87e9b568"
+  },
+  {
+    "file": "覆板连接座.SLDPRT",
+    "bytes": 123119,
+    "sha256": "ecfe4d423f045174cece3986a992778b02d21cbc0ebfee1cc84601bc80b07d81"
+  },
+  {
+    "file": "起落架主板.SLDPRT",
+    "bytes": 106120,
+    "sha256": "9e8448e288a0cba002120ba30db2e92fee0b23d041d1adafa4a471bfc0c83b19"
+  },
+  {
+    "file": "起落架支座.SLDPRT",
+    "bytes": 117589,
+    "sha256": "26ba695cdf1b8b8d5889068f9db125bf0bd718fd7282daad02e6aecaf8b5b854"
+  },
+  {
+    "file": "起落架支座2.SLDPRT",
+    "bytes": 148144,
+    "sha256": "5313eb38fb0605e918a99a9687c1dcc93c40316c6fd2709dc815940d1d5b89da"
+  },
+  {
+    "file": "起落架转接件.SLDPRT",
+    "bytes": 154844,
+    "sha256": "4d894d2164e311b3be340acc2735b203960431a5dfcb8b650169f304a41d7d10"
+  },
+  {
+    "file": "起落架连接棒.SLDPRT",
+    "bytes": 114572,
+    "sha256": "ed623be3010a8341d4f7a9ae56d02cc278cfd3bbeccacb23d28a5eaaf9c6e210"
+  },
+  {
+    "file": "转接件.SLDPRT",
+    "bytes": 99064,
+    "sha256": "0a775a88948a7e32ead168cd8eda72582a34faa56038f5d6849a2198bed44714"
+  },
+  {
+    "file": "铝柱.SLDPRT",
+    "bytes": 50820,
+    "sha256": "293813f80c35fe773c7fa99ee0f9789fce822ae013619574740cd6aab1e1885e"
+  },
+  {
+    "file": "铝柱M3-5-40.SLDPRT",
+    "bytes": 36969,
+    "sha256": "988b829879745a1c948ab02525ca8007758189cfad0a53a70f51f86aa22c10ed"
+  },
+  {
+    "file": "雷达底座.SLDPRT",
+    "bytes": 138776,
+    "sha256": "fb9383f19b99113df78f0e7928f802ed7debdd04de2c7176a6fa394087acddcf"
+  }
+]

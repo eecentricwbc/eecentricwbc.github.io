@@ -1,87 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research project page.">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Project Title</title>
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="stylesheet" href="./static/css/template.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="End-effector-centric whole-body predictive control for quadrotor aerial manipulation. Paper, experimental video, results, and mechanical designs.">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#1e486b">
+<title>End-Effector-Centric Whole-Body Predictive Control</title>
+<link rel="icon" href="./static/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./static/css/bulma.min.css"><link rel="stylesheet" href="./static/css/index.css"><link rel="stylesheet" href="./static/css/template.css">
 </head>
 <body>
-  <main>
-    <!-- Replace the title. Keep author names and affiliations absent for anonymous review. -->
-    <header class="hero">
-      <div class="hero-body">
-        <div class="container is-max-desktop has-text-centered">
-          <h1 class="title is-1 publication-title">Project Title</h1>
-          <p class="is-size-4 publication-authors">Anonymous Authors</p>
-          <!-- Optional venue or subtitle can go here. -->
-          <div class="publication-links">
-            <!-- When ready, replace each disabled button with an <a href="...">. -->
-            <button class="button is-normal is-rounded is-dark" type="button" disabled title="Not available yet">Paper</button>
-            <button class="button is-normal is-rounded is-dark" type="button" disabled title="Not available yet">Code</button>
-            <button class="button is-normal is-rounded is-dark" type="button" disabled title="Not available yet">Video</button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <section class="section teaser" aria-label="Project overview">
-      <div class="container is-max-desktop">
-        <!-- Replace this placeholder with a video or an image. See README.md. -->
-        <div class="media-placeholder"><span>Teaser video</span></div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="abstract-heading">
-      <div class="container is-max-desktop">
-        <h2 id="abstract-heading" class="title is-2 has-text-centered">Abstract</h2>
-        <div class="content abstract-content">
-          <p class="placeholder-text">Abstract to be added.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="method-heading">
-      <div class="container is-max-desktop">
-        <h2 id="method-heading" class="title is-2 has-text-centered">Method</h2>
-        <div class="media-placeholder figure-placeholder"><span>Method figure</span></div>
-        <!-- Add method text or a figure caption here. -->
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="experiments-heading">
-      <div class="container is-max-desktop">
-        <h2 id="experiments-heading" class="title is-2 has-text-centered">Experiment Results</h2>
-        <div class="columns">
-          <div class="column">
-            <div class="media-placeholder"><span>Experiment video</span></div>
-          </div>
-          <div class="column">
-            <div class="media-placeholder"><span>Experiment video</span></div>
-          </div>
-        </div>
-        <!-- Duplicate or remove video columns as needed. -->
-      </div>
-    </section>
-
-    <!-- Remove hidden and replace the text below when a public citation is available. -->
-    <section class="section" id="BibTeX" hidden>
-      <div class="container is-max-desktop content">
-        <h2 class="title is-3">BibTeX</h2>
-        <pre><code>Bibliography entry to be added.</code></pre>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container is-max-desktop has-text-centered">
-      <p>Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>,
-        licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
-    </div>
-  </footer>
-</body>
-</html>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="section-nav" aria-label="Page sections"><a class="project-mark" href="#main">EE-Centric WBC</a><div><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#hardware">Hardware</a></div></nav>
+<main id="main">
+<header class="hero"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
+<p class="eyebrow">Quadrotor aerial manipulation</p>
+<h1 class="title is-1 publication-title">End-Effector-Centric<br>Whole-Body Predictive Control<br><span>for Quadrotor Aerial Manipulation</span></h1>
+<p class="publication-authors">Anonymous Authors</p>
+<p class="hero-summary">Coordinating vehicle and arm motion through coupled dynamics,<br class="desktop-break"> from precise end-effector tracking to force-regulated contact.</p>
+<div class="publication-links"><a class="button is-rounded is-dark" href="./static/pdf/paper.pdf">Paper <span class="file-label">PDF</span></a><a class="button is-rounded is-dark" href="#video">Video</a><a class="button is-rounded is-dark" href="#hardware">Hardware</a><span class="release-status">Code · coming soon</span></div>
+</div></div></header>
+<section class="section teaser" aria-label="Research overview"><div class="container is-max-desktop">
+<figure class="teaser-figure"><img src="./static/images/teaser.png" width="2597" height="1483" alt="Quadrotor with a two-degree-of-freedom arm executing end-effector tracking and approaching a surface for contact."><figcaption>A single whole-body predictive controller for free-space tracking and surface interaction.</figcaption></figure>
+<div class="key-results" aria-label="Key results reported in the paper"><div><strong>76.8–81.0<span>%</span></strong><p>lower tracking RMSE in simulation</p></div><div><strong>12.5–19.3<span>%</span></strong><p>lower mean tracking RMSE in hardware</p></div><div><strong>25<span> Hz</span> / 100<span> Hz</span></strong><p>MPC replanning / command execution</p></div></div>
+<p class="metric-note">Tracking improvements relative to the arm-kinematic whole-body MPC baseline.</p>
+</div></section>
+<section class="section soft-section" id="abstract" aria-labelledby="abstract-heading"><div class="container is-max-desktop">
+<h2 id="abstract-heading" class="title is-2 has-text-centered">Abstract</h2><div class="content abstract-content">
+<p>Aerial manipulation enables aerial robots to perform physical tasks such as contact inspection and assembly. These tasks require accurate end-effector tracking through coordinated vehicle and manipulator motion. However, the coupled vehicle–arm dynamics can degrade end-effector tracking accuracy. In this work, we present an end-effector-centric whole-body model predictive control (MPC) framework for a quadrotor with a two-DoF arm. It models coupled vehicle–arm dynamics and jointly optimizes collective thrust, body-rate references, and arm motor-position commands to track a world-frame end-effector reference.</p>
+<p>Compared with a whole-body MPC baseline, the proposed controller reduces the end-effector position RMSE by 76.8–81.0% in simulation and the mean RMSE by 12.5–19.3% in hardware experiments. With an outer-loop admittance controller, the proposed system also tracks a 1 N normal-force reference during surface contact with a post-transient force RMSE of 0.258 N.</p>
+</div></div></section>
+<section class="section" id="video" aria-labelledby="video-heading"><div class="container is-max-desktop">
+<p class="eyebrow has-text-centered">See the system in action</p><h2 id="video-heading" class="title is-2 has-text-centered">Experimental video</h2>
+<div class="video-stage"><video id="research-video" controls playsinline preload="metadata" poster="./static/images/video-poster.jpg" aria-label="Supplementary video: method, tracking, dynamics ablations, and contact">Your browser does not support embedded video.</video><div class="video-cover" id="video-cover"><button class="button is-rounded is-dark" type="button" id="play-video">Play video</button><p class="media-status" data-status="video" aria-live="polite"></p></div></div><noscript><p>Enable JavaScript to play the video and download the full CAD package. The paper and standalone STEP model are available directly.</p></noscript>
+<div class="video-meta"><span>2 min 42 s · English narration and embedded captions</span><button type="button" class="text-button" data-download="video">Download MP4 · 16.5 MB</button></div>
+<div class="chapters" aria-label="Video chapters"><button type="button" data-time="5"><span>00:05</span>Method</button><button type="button" data-time="30"><span>00:30</span>Figure-eight tracking</button><button type="button" data-time="51"><span>00:51</span>Simulation</button><button type="button" data-time="65"><span>01:05</span>Hardware tracking</button><button type="button" data-time="78"><span>01:18</span>Dynamics ablations</button><button type="button" data-time="127"><span>02:07</span>Surface contact</button></div>
+<p class="caption">The contact experiment in this video is a separate trial from the one reported in the paper.</p>
+</div></section>
+<section class="section soft-section" id="method" aria-labelledby="method-heading"><div class="container is-max-desktop">
+<p class="eyebrow has-text-centered">One task-space reference. Coordinated whole-body motion.</p><h2 id="method-heading" class="title is-2 has-text-centered">End-effector-centric control</h2>
+<figure class="paper-figure"><a href="./static/images/method.png" aria-label="View control framework at full resolution"><img src="./static/images/method.png" width="3165" height="665" loading="lazy" alt="LiDAR-inertial odometry and joint encoders feed whole-body MPC at 25 Hz; optimized commands are executed at 100 Hz by the flight and arm controllers."></a><figcaption>Whole-body control framework (paper, Fig. 2).</figcaption></figure>
+<div class="method-points"><div><span class="step-number">01</span><h3>Specify the end-effector task</h3><p>A world-frame end-effector reference defines the task. Vehicle and arm motion are coordinated within the same optimization.</p></div><div><span class="step-number">02</span><h3>Predict coupled dynamics</h3><p>The prediction model retains vehicle–arm inertial coupling, configuration-dependent inertia, gravity, and velocity-dependent effects.</p></div><div><span class="step-number">03</span><h3>Optimize executable commands</h3><p>MPC jointly selects collective thrust, body-rate references, and arm motor-position commands over a 0.5 s horizon.</p></div></div>
+</div></section>
+<section class="section" id="results" aria-labelledby="results-heading"><div class="container is-max-desktop">
+<p class="eyebrow has-text-centered">Simulation and real-world evaluation</p><h2 id="results-heading" class="title is-2 has-text-centered">More accurate end-effector tracking</h2>
+<p class="section-intro">The full-dynamics controller improves tracking on both elliptical and vertical-scan trajectories. Hardware control uses onboard state feedback; motion capture is used only for offline evaluation.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tracking results, scroll horizontally on small screens"><table class="results-table"><caption>3-D end-effector position RMSE (mm) · Paper, Table II · Lower is better</caption><thead><tr><th scope="col">Evaluation</th><th scope="col">Trajectory</th><th scope="col">Decoupled PID–IK</th><th scope="col">Arm-kinematic MPC</th><th scope="col" class="ours">Full-dynamics MPC (ours)</th></tr></thead><tbody>
+<tr><th scope="row">Simulation</th><td>Ellipse</td><td>19.31</td><td>14.50</td><td class="ours">2.75</td></tr><tr><th scope="row">Simulation</th><td>Vertical scan</td><td>73.82</td><td>5.98</td><td class="ours">1.39</td></tr><tr class="group-start"><th scope="row">Hardware</th><td>Ellipse</td><td>Failed</td><td>18.32 ± 0.52</td><td class="ours">16.03 ± 0.47</td></tr><tr><th scope="row">Hardware</th><td>Vertical scan</td><td>Failed</td><td>19.67 ± 1.60</td><td class="ours">15.88 ± 0.26</td></tr>
+</tbody></table></div><p class="caption">Hardware values are mean ± sample standard deviation of per-flight RMSE over three flights per task and controller.</p>
+<div class="result-notes"><div><h3>Why coupled dynamics matter</h3><p>Compared with a gravity-augmented kinematic model, the tracking advantage grows with arm mass ratio and reference speed, highlighting the contribution of inertial and velocity-dependent coupling.</p></div><div><h3>Robustness to model mismatch</h3><p>Across the tested arm-mass and center-of-mass perturbations, full-dynamics MPC maintains 1.4–1.8 mm tracking RMSE, compared with 4.9–7.1 mm for arm-kinematic MPC.</p></div></div>
+<div class="contact-layout"><figure><a href="./static/images/admittance.png" aria-label="View admittance diagram at full resolution"><img src="./static/images/admittance.png" width="609" height="277" loading="lazy" alt="An outer admittance loop converts force feedback into an end-effector position offset for whole-body control."></a><figcaption>Admittance-based reference generation (paper, Fig. 4).</figcaption></figure><div><p class="eyebrow">From tracking to interaction</p><h3>Force-regulated surface contact</h3><p>An outer-loop admittance controller adjusts the end-effector reference from force feedback. The same MPC prediction model supports contact without added contact-model parameters.</p><p class="contact-stat"><strong>1 N</strong> reference <span>·</span> <strong>0.258 N</strong> RMSE</p><p class="caption">Paper trial: 9.98 s contact; RMSE excludes the initial 2 s loading transient. The separate video trial reports 0.277 N.</p></div></div>
+</div></section>
+<section class="section soft-section" id="hardware" aria-labelledby="hardware-heading"><div class="container is-max-desktop">
+<p class="eyebrow has-text-centered">Platform and mechanical design</p><h2 id="hardware-heading" class="title is-2 has-text-centered">Hardware</h2>
+<div class="hardware-layout"><figure><a href="./static/images/hardware.png" aria-label="View aerial manipulator at full resolution"><img src="./static/images/hardware.png" width="744" height="423" loading="lazy" alt="Quadrotor with a lightweight parallelogram arm, labeled joints, and world, body, and end-effector coordinate frames."></a><figcaption>Aerial manipulator and coordinate frames (paper, Fig. 3).</figcaption></figure><dl class="hardware-specs"><div><dt>Manipulator</dt><dd>Two-DoF lightweight parallelogram arm</dd></div><div><dt>Onboard compute</dt><dd>Intel Core Ultra 7 255H</dd></div><div><dt>State estimation</dt><dd>Point-LIO with onboard LiDAR and IMU; joint encoders</dd></div><div><dt>Control interfaces</dt><dd>PX4 flight control and joint-level PD position control</dd></div><div><dt>Contact sensing</dt><dd>End-effector force sensor and AprilTag target estimation</dd></div></dl></div>
+<div class="download-panel"><div><h3>C1 mechanical design files</h3><p>Original SolidWorks assemblies and parts, plus STEP models of the arm and LiDAR assembly.</p></div><div class="download-links"><button class="button is-dark is-rounded" type="button" data-download="hardware">Download CAD package <span class="file-label">ZIP · 29.7 MB</span></button><p class="media-status" data-status="hardware" aria-live="polite"></p><a class="secondary-download" href="./static/hardware/arm.STEP" download>Arm model · STEP</a></div></div>
+<details class="hardware-details"><summary>Package contents and opening the models</summary><div><p>The archive contains 47 CAD files: 40 SolidWorks parts, 5 SolidWorks assemblies, and 2 STEP models. Assembly files include <code>CMU-C2.SLDASM</code>, <code>arm.SLDASM</code>, and the LiDAR assembly. The STEP files are component models, not a STEP export of the complete aircraft.</p><p>Extract the complete C1 folder before opening an assembly, and keep the original filenames together so that SolidWorks can resolve available part references. The archive preserves the supplied CAD files; a full assembly rebuild has not been verified.</p><p><a href="./static/hardware/manifest.json">View the file manifest</a> · <a href="./static/hardware/README.txt">Read the package notes</a></p></div></details>
+<p class="code-note">Controller source code will be released separately. This release contains the paper, supplementary video, and mechanical design files.</p>
+</div></section>
+</main>
+<footer class="footer"><div class="container is-max-desktop has-text-centered"><p>End-Effector-Centric Whole-Body Predictive Control for Quadrotor Aerial Manipulation</p><p>Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Template licensing does not apply to the research materials.</p></div></footer>
+<script src="./static/js/site.js" defer></script>
+</body></html>
