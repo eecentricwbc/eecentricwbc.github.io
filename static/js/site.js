@@ -1,7 +1,7 @@
 "use strict";
 const video = document.querySelector("#research-video");
 const cover = document.querySelector("#play-video");
-const chapters = [...document.querySelectorAll(".chapters button")];
+const chapters = [...document.querySelectorAll(".chapters [data-time]")];
 const cache = new Map();
 let manifestPromise;
 let videoReady;
@@ -199,8 +199,8 @@ if (rows.length === 4 && rows.every((r) => r.baseline > 0 && r.ours > 0)) {
   compare.hidden = false;
   environments.forEach((button) => button.addEventListener("click", () => choose(button.dataset.mode)));
   document
-    .querySelectorAll(".highlights a[href='#results']")
-    .forEach((link) => link.addEventListener("click", () => choose(link.dataset.view || "hardware")));
+    .querySelectorAll("a[data-view]")
+    .forEach((link) => link.addEventListener("click", () => choose(link.dataset.view)));
 } else {
   document.getElementById("table").open = true;
 }
@@ -225,15 +225,4 @@ if (typeof viewer.showModal === "function") {
     if (event.target === viewer) viewer.close();
   });
 }
-const links = [...document.querySelectorAll("nav a")];
-function markSection() {
-  const current = links.filter((a) => document.querySelector(a.hash).getBoundingClientRect().top <= 110).pop();
-  links.forEach((a) => {
-    if (a === current) a.setAttribute("aria-current", "location");
-    else a.removeAttribute("aria-current");
-  });
-}
-document.addEventListener("scroll", markSection, { passive: true });
-window.addEventListener("resize", markSection);
-markSection();
-if (location.hash === "#abstract" || location.hash === "#table") document.querySelector(location.hash).open = true;
+if (location.hash === "#table") document.getElementById("table").open = true;

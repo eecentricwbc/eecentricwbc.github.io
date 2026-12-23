@@ -9,419 +9,351 @@
     />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#fafbfc" />
+    <meta name="theme-color" content="#ffffff" />
     <title>End-Effector-Centric Whole-Body Predictive Control for Quadrotor Aerial Manipulation</title>
     <link rel="icon" href="./static/images/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./static/css/template.css" />
-    <script defer src="./static/js/site.js"></script>
+    <link rel="stylesheet" href="./static/css/template.css?v=2" />
+    <script defer src="./static/js/site.js?v=2"></script>
   </head>
   <body id="top">
     <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
       <symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
-      <symbol viewBox="0 0 24 24" id="arrow"><path d="M5 19 19 5M6 5h13v13" /></symbol>
-      <symbol viewBox="0 0 24 24" id="document"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5m-11 4h8m-8 4h6" /></symbol>
       <symbol viewBox="0 0 24 24" id="play"><path d="M6 3.8v16.4L20 12Z" stroke-linejoin="round" fill="currentColor" /></symbol>
-      <symbol viewBox="0 0 24 24" id="zoom"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7" /></symbol>
       <symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14M5 19 19 5" /></symbol>
     </svg>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="masthead">
-      <div class="wrap bar">
-        <a href="#top" class="brand" aria-label="EE-Centric WBC, back to top">
-          <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true">
-            <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 19h8m15 0h9M7 19v6h24v-6M14 25l10-18 13 6" />
-              <circle cx="24" cy="7" r="3.2" fill="white" />
-              <circle cx="37" cy="13" r="2.6" fill="currentColor" />
-            </g>
-          </svg>
-          <span>EE-Centric WBC</span>
-        </a>
-        <nav aria-label="Page sections">
-          <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#hardware">Hardware</a>
-        </nav>
-        <a class="nav-paper" href="./static/pdf/paper.pdf" target="_blank" rel="noopener"
-          >Paper <svg aria-hidden="true" class="icon"><use href="#arrow" /></svg
-        ></a>
-      </div>
+    <header>
+      <h1 id="title">
+        <span>End-Effector-Centric</span> <span>Whole-Body Predictive Control</span>
+        <span>for Quadrotor Aerial Manipulation</span>
+      </h1>
+      <p class="authors">Anonymous Authors</p>
+      <nav aria-label="Paper and page sections">
+        <a href="./static/pdf/paper.pdf" target="_blank" rel="noopener">Paper<span> (PDF)</span></a>
+        <a href="#video" id="watch">Video<span> (2:42)</span></a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#hardware">Hardware</a>
+      </nav>
     </header>
     <main id="main">
-      <div class="wrap">
-        <section class="hero" aria-labelledby="title">
-          <div class="intro">
-            <h1 id="title">
-              <span>End-Effector-Centric</span> <span>Whole-Body Predictive</span> <span>Control for Quadrotor</span>
-              <span>Aerial Manipulation</span>
-            </h1>
-            <p class="authors">Anonymous Authors</p>
-            <p class="lead">
-              A single controller coordinates the quadrotor and its two-joint arm to follow a path in free space and regulate
-              contact force against a wall.
-            </p>
-            <div class="actions">
-              <a class="button primary" href="./static/pdf/paper.pdf" target="_blank" rel="noopener"
-                ><svg class="icon" aria-hidden="true"><use href="#document" /></svg>Read paper</a
+      <figure class="teaser">
+        <a class="inspect" href="./static/images/teaser.png" aria-label="Enlarge the flight sequence" aria-haspopup="dialog">
+          <img
+            src="./static/images/teaser-1440.webp"
+            srcset="./static/images/teaser-760.webp 760w, ./static/images/teaser-1440.webp 1440w"
+            sizes="(max-width: 760px) 94vw, 720px"
+            width="2597"
+            height="1483"
+            fetchpriority="high"
+            alt="Successive quadrotor positions as the arm reaches left to touch a vertical surface."
+          />
+        </a>
+        <figcaption>
+          <span class="fig">Fig. 1.</span> A single controller coordinates the quadrotor and its two-joint arm to follow
+          a path in free space and regulate contact force against a wall.
+        </figcaption>
+      </figure>
+
+      <section id="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>
+          Aerial manipulation enables aerial robots to perform physical tasks such as contact inspection and assembly. These
+          tasks require accurate end-effector tracking through coordinated vehicle and manipulator motion. However, the
+          coupled vehicle–arm dynamics can degrade end-effector tracking accuracy. In this work, we present an
+          end-effector-centric whole-body model predictive control (MPC) framework for a quadrotor with a two-DoF arm. It
+          models coupled vehicle–arm dynamics and jointly optimizes collective thrust, body-rate references, and arm
+          motor-position commands to track a world-frame end-effector reference.
+        </p>
+        <p>
+          Compared with a whole-body MPC baseline, the proposed controller reduces the end-effector position RMSE by
+          <a href="#results" data-view="simulation">76.8–81.0%</a> in simulation and the mean RMSE by
+          <a href="#results" data-view="hardware">12.5–19.3%</a> in hardware experiments. With an outer-loop admittance
+          controller, the proposed system also tracks a 1 N normal-force reference during surface contact with a
+          post-transient force RMSE of <a href="#contact">0.258 N</a>.
+        </p>
+      </section>
+
+      <section id="video" aria-labelledby="video-title">
+        <h2 id="video-title">Flight experiments</h2>
+        <div class="film-layout">
+          <div class="player">
+            <div class="stage">
+              <video
+                id="research-video"
+                playsinline
+                preload="none"
+                poster="./static/images/video-poster.webp"
+                aria-label="Flight experiments with English narration and embedded captions"
               >
-              <a class="button secondary" href="#video" id="watch"
-                ><svg class="icon small" aria-hidden="true"><use href="#play" /></svg>Watch video<span class="time">2:42</span></a
-              >
+                Video playback is unavailable in this browser.
+              </video>
+              <button class="cover" id="play-video" type="button" aria-label="Play experimental video, 02:42">
+                <span class="disc"
+                  ><svg class="icon" aria-hidden="true"><use href="#play" /></svg
+                ></span>
+                <span class="runtime">02:42</span>
+              </button>
             </div>
+            <p class="status" data-status="video" role="status"></p>
           </div>
-          <figure class="hero-image">
-            <a
-              class="inspect"
-              href="./static/images/teaser.png"
-              aria-label="Contact point"
-              aria-haspopup="dialog"
-              title="Enlarge the flight sequence"
-            >
-              <img
-                src="./static/images/teaser-1440.webp"
-                srcset="./static/images/teaser-760.webp 760w, ./static/images/teaser-1440.webp 1440w"
-                sizes="(max-width: 740px) 94vw, (max-width: 1350px) 49vw, 650px"
-                width="2597"
-                height="1483"
-                fetchpriority="high"
-                alt="Successive quadrotor positions as the arm reaches left to touch a vertical surface."
-              />
-              <span class="annotation" aria-hidden="true"><i></i>Contact point</span>
-              <span class="expand"
-                ><svg class="icon" aria-hidden="true"><use href="#zoom" /></svg
-              ></span>
-            </a>
-            <figcaption><span class="fig">Fig. 1</span> The arm approaches and touches the surface.</figcaption>
-          </figure>
-        </section>
-        <div class="highlights" aria-label="Highlights from the paper">
-          <a href="#results"
-            ><strong>12.5–19.3<span>%</span></strong
-            ><span>Lower tracking RMSE in flight</span></a
-          >
-          <a href="#results" data-view="simulation"
-            ><strong>76.8–81.0<span>%</span></strong
-            ><span>Lower tracking RMSE in simulation</span></a
-          >
-          <a href="#contact"
-            ><strong>0.258 <span>N</span></strong
-            ><span>Force RMSE at a 1 N target</span></a
-          >
-        </div>
-        <p class="baseline">Tracking error reductions are relative to arm-kinematic MPC on the ellipse and vertical scan.</p>
-      </div>
-      <section id="video" class="film" aria-labelledby="video-title">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 id="video-title">Flight experiments</h2>
-            <button type="button" class="download-video" data-download="video">
-              <svg class="icon" aria-hidden="true"><use href="#download" /></svg>Download MP4 <span>16.5 MB</span>
+          <div class="chapters" role="group" aria-label="Video chapters">
+            <h3>Chapters</h3>
+            <button type="button" data-time="5"><span>00:05</span>Control method</button>
+            <button type="button" data-time="30"><span>00:30</span>Figure-eight tracking</button>
+            <button type="button" data-time="51"><span>00:51</span>Simulation</button>
+            <button type="button" data-time="65"><span>01:05</span>Hardware tracking</button>
+            <button type="button" data-time="78"><span>01:18</span>Dynamics ablations</button>
+            <button type="button" data-time="127"><span>02:07</span>Surface contact</button>
+            <button type="button" class="download" data-download="video">
+              <svg class="icon" aria-hidden="true"><use href="#download" /></svg>Download MP4 (16.5 MB)
             </button>
           </div>
-          <div class="film-layout">
-            <div class="film-left">
-              <div class="stage">
-                <video
-                  id="research-video"
-                  playsinline
-                  preload="none"
-                  poster="./static/images/video-poster.webp"
-                  aria-label="Flight experiments with English narration and embedded captions"
-                >
-                  Video playback is unavailable in this browser.
-                </video>
-                <button class="cover" id="play-video" type="button" aria-label="Play experimental video, 02:42">
-                  <span class="disc"
-                    ><svg class="icon" aria-hidden="true"><use href="#play" /></svg
-                  ></span>
-                  <span class="runtime">02:42</span>
-                </button>
-              </div>
-              <p class="status" data-status="video" role="status"></p>
-              <p class="caption">
-                English narration with embedded captions. The contact trial in the video differs from the one in the paper.
-              </p>
-            </div>
-            <div class="chapters" role="group" aria-label="Video chapters">
-              <h3>Chapters</h3>
-              <button type="button" data-time="5"><span>00:05</span>Control method</button>
-              <button type="button" data-time="30"><span>00:30</span>Figure-eight tracking</button>
-              <button type="button" data-time="51"><span>00:51</span>Simulation</button>
-              <button type="button" data-time="65"><span>01:05</span>Hardware tracking</button>
-              <button type="button" data-time="78"><span>01:18</span>Dynamics ablations</button>
-              <button type="button" data-time="127"><span>02:07</span>Surface contact</button>
+        </div>
+        <p class="caption">
+          English narration with embedded captions. The contact trial in the video differs from the one in the paper.
+        </p>
+        <noscript
+          >Enable JavaScript for chapter playback and the full CAD download. The paper and STEP model are direct
+          links.</noscript
+        >
+      </section>
+
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <p>
+          Moving the arm shifts the quadrotor. We predict how each affects the other, then solve for the flight and joint
+          commands that keep the tip of the arm on its path.
+        </p>
+        <figure class="diagram">
+          <a class="inspect" href="./static/images/method.png" aria-label="Enlarge the control diagram">
+            <img
+              src="./static/images/method-1900.webp"
+              width="3165"
+              height="665"
+              loading="lazy"
+              alt="Onboard state estimates feed a predictive controller at 25 Hz. It sends flight and arm commands to the physical platform at 100 Hz."
+            />
+          </a>
+          <figcaption>
+            <span class="fig">Fig. 2.</span> Feedback from the vehicle and arm closes the control loop.
+            <a href="./static/images/method.png" class="inspect">Enlarge diagram ↗</a>
+          </figcaption>
+        </figure>
+        <ol class="steps">
+          <li>
+            <strong>Set the reference.</strong>
+            The desired end-effector pose is specified in world coordinates. LiDAR, the IMU and joint encoders give the
+            current state.
+          </li>
+          <li>
+            <strong>Predict coupled motion.</strong>
+            At 25 Hz, MPC predicts motion over the next 0.5 seconds, accounting for inertial coupling, gravity and
+            velocity-dependent forces.
+          </li>
+          <li>
+            <strong>Execute at 100 Hz.</strong>
+            The optimizer chooses collective thrust, body rates and arm motor positions together. PX4 and the joint
+            controllers execute the commands.
+          </li>
+        </ol>
+      </section>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Tracking results</h2>
+        <p>
+          We evaluated two paths on hardware and in simulation. The quadrotor flies using onboard sensors. We use motion capture
+          data only for offline evaluation. Tracking error reductions are relative to arm-kinematic MPC.
+        </p>
+        <div class="compare" hidden>
+          <div class="compare-head">
+            <h3>3D position RMSE <span>· mm, lower is better</span></h3>
+            <div class="switch" role="group" aria-label="Test environment">
+              <button type="button" aria-pressed="true" data-mode="hardware">Hardware</button>
+              <button type="button" aria-pressed="false" data-mode="simulation">Simulation</button>
             </div>
           </div>
-          <noscript
-            >Enable JavaScript for chapter playback and the full CAD download. The paper and STEP model are direct
-            links.</noscript
-          >
+          <div class="legend"><span>Arm-kinematic MPC</span><span>Full-dynamics MPC</span></div>
+          <div class="plots" aria-live="polite"></div>
+          <p class="caption" id="plot-note"></p>
+        </div>
+        <details id="table">
+          <summary>Full results and standard deviations</summary>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table II, scroll horizontally to see all controllers">
+            <table class="results-table">
+              <caption>
+                3-D end-effector position RMSE (mm) · Paper, Table II · Lower is better
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Evaluation</th>
+                  <th scope="col">Trajectory</th>
+                  <th scope="col">Decoupled PID–IK</th>
+                  <th scope="col">Arm-kinematic MPC</th>
+                  <th scope="col" class="ours">Full-dynamics MPC (ours)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Simulation</th>
+                  <td>Ellipse</td>
+                  <td>19.31</td>
+                  <td>14.50</td>
+                  <td class="ours">2.75</td>
+                </tr>
+                <tr>
+                  <th scope="row">Simulation</th>
+                  <td>Vertical scan</td>
+                  <td>73.82</td>
+                  <td>5.98</td>
+                  <td class="ours">1.39</td>
+                </tr>
+                <tr class="group-start">
+                  <th scope="row">Hardware</th>
+                  <td>Ellipse</td>
+                  <td>Failed</td>
+                  <td>18.32 ± 0.52</td>
+                  <td class="ours">16.03 ± 0.47</td>
+                </tr>
+                <tr>
+                  <th scope="row">Hardware</th>
+                  <td>Vertical scan</td>
+                  <td>Failed</td>
+                  <td>19.67 ± 1.60</td>
+                  <td class="ours">15.88 ± 0.26</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">
+            Hardware entries report the mean and sample standard deviation of per-flight RMSE over three flights per task and
+            controller. The decoupled PID–IK baseline failed on both hardware tasks.
+          </p>
+        </details>
+        <div class="findings">
+          <div>
+            <h3>When does coupling matter?</h3>
+            <p>
+              As arm mass ratio and tracking speed increase, the advantage over a gravity-augmented kinematic model grows.
+              Inertial and velocity-dependent terms matter most in these tests.
+            </p>
+          </div>
+          <div>
+            <h3>What if the model is imperfect?</h3>
+            <p>
+              When we perturbed the arm mass and center of mass, full-dynamics MPC held the tracking RMSE to 1.4–1.8 mm.
+              Arm-kinematic MPC reached 4.9–7.1 mm.
+            </p>
+          </div>
+        </div>
+        <div id="contact" class="contact">
+          <div>
+            <h3>Regulating contact force</h3>
+            <p>
+              To maintain a 1 N push against the surface, an outer admittance loop shifts the position reference using force
+              feedback. The MPC model stays the same.
+            </p>
+            <p>
+              The paper reports <strong>0.258 N RMSE</strong> over a 9.98 s contact trial after excluding the first 2 s of
+              loading. The separate <a href="#video" data-time="127">video trial</a> reports <strong>0.277 N</strong>.
+            </p>
+          </div>
+          <figure>
+            <a href="./static/images/admittance.png" class="inspect" aria-label="Enlarge the force control diagram">
+              <img
+                loading="lazy"
+                width="609"
+                height="277"
+                src="./static/images/admittance.png"
+                alt="An AprilTag defines a nominal target. Force feedback shifts the reference through the admittance controller."
+              />
+            </a>
+            <figcaption><span class="fig">Fig. 4.</span> Force feedback and reference generation.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <div class="wrap">
-        <section id="method" class="section" aria-labelledby="method-title">
-          <p class="kicker">Method</p>
-          <h2 id="method-title">Planning the flight and the reach together</h2>
-          <p class="deck">
-            Moving the arm shifts the quadrotor. We predict how each affects the other, then solve for the flight and joint
-            commands that keep the tip of the arm on its path.
-          </p>
-          <details id="abstract">
-            <summary>Read the abstract</summary>
-            <div class="prose">
-              <p>
-                Aerial manipulation enables aerial robots to perform physical tasks such as contact inspection and assembly. These
-                tasks require accurate end-effector tracking through coordinated vehicle and manipulator motion. However, the
-                coupled vehicle–arm dynamics can degrade end-effector tracking accuracy. In this work, we present an
-                end-effector-centric whole-body model predictive control (MPC) framework for a quadrotor with a two-DoF arm. It
-                models coupled vehicle–arm dynamics and jointly optimizes collective thrust, body-rate references, and arm
-                motor-position commands to track a world-frame end-effector reference.
-              </p>
-              <p>
-                Compared with a whole-body MPC baseline, the proposed controller reduces the end-effector position RMSE by
-                76.8–81.0% in simulation and the mean RMSE by 12.5–19.3% in hardware experiments. With an outer-loop admittance
-                controller, the proposed system also tracks a 1 N normal-force reference during surface contact with a
-                post-transient force RMSE of 0.258 N.
-              </p>
-            </div>
-          </details>
-          <figure class="diagram">
-            <a class="inspect" href="./static/images/method.png" aria-label="Enlarge the control diagram">
+      <section id="hardware" aria-labelledby="hardware-title">
+        <h2 id="hardware-title">Hardware</h2>
+        <div class="platform">
+          <figure>
+            <a href="./static/images/hardware.png" class="inspect" aria-label="Enlarge the hardware drawing">
               <img
-                src="./static/images/method-1900.webp"
-                width="3165"
-                height="665"
+                src="./static/images/hardware.png"
+                width="744"
+                height="423"
                 loading="lazy"
-                alt="Onboard state estimates feed a predictive controller at 25 Hz. It sends flight and arm commands to the physical platform at 100 Hz."
+                alt="The quadrotor and parallelogram arm with joints and world, body and end-effector coordinate frames."
               />
             </a>
-            <figcaption>
-              <span class="fig">Fig. 2</span> Feedback from the vehicle and arm closes the control loop.
-              <a href="./static/images/method.png" class="inspect">Enlarge diagram ↗</a>
-            </figcaption>
+            <figcaption><span class="fig">Fig. 3.</span> Mechanical layout and coordinate frames.</figcaption>
           </figure>
-          <ol class="steps">
-            <li>
-              <h3>Set the reference</h3>
-              <p>
-                The desired end-effector pose is specified in world coordinates. LiDAR, the IMU and joint encoders give the
-                current state.
-              </p>
-            </li>
-            <li>
-              <h3>Predict coupled motion</h3>
-              <p>
-                At 25 Hz, MPC predicts motion over the next 0.5 seconds, accounting for inertial coupling, gravity and
-                velocity-dependent forces.
-              </p>
-            </li>
-            <li>
-              <h3>Execute at 100 Hz</h3>
-              <p>
-                The optimizer chooses collective thrust, body rates and arm motor positions together. PX4 and the joint
-                controllers execute the commands.
-              </p>
-            </li>
-          </ol>
-        </section>
-        <section id="results" class="section" aria-labelledby="results-title">
-          <p class="kicker">Results</p>
-          <h2 id="results-title">End-effector tracking error</h2>
-          <p class="deck">
-            We evaluated two paths on hardware and in simulation. The quadrotor flies using onboard sensors. We use motion capture
-            data only for offline evaluation.
-          </p>
-          <div class="compare" hidden>
-            <div class="compare-head">
-              <h3>3D position RMSE <span>· mm, lower is better</span></h3>
-              <div class="switch" role="group" aria-label="Test environment">
-                <button type="button" aria-pressed="true" data-mode="hardware">Hardware</button>
-                <button type="button" aria-pressed="false" data-mode="simulation">Simulation</button>
-              </div>
+          <dl>
+            <div>
+              <dt>Arm</dt>
+              <dd>Lightweight two-DoF parallelogram</dd>
             </div>
-            <div class="legend"><span>Arm-kinematic MPC</span><span>Full-dynamics MPC</span></div>
-            <div class="plots" aria-live="polite"></div>
-            <p class="caption" id="plot-note"></p>
+            <div>
+              <dt>Computer</dt>
+              <dd>Intel Core Ultra 7 255H</dd>
+            </div>
+            <div>
+              <dt>State estimation</dt>
+              <dd>Point-LIO with onboard LiDAR, IMU and joint encoders</dd>
+            </div>
+            <div>
+              <dt>Control</dt>
+              <dd>PX4 flight controller and joint-level PD position control</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd>End-effector force sensor and AprilTag target estimation</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="cad">
+          <div>
+            <h3>C1 mechanical designs</h3>
+            <p>40 SolidWorks parts, 5 assemblies and 2 STEP models.</p>
           </div>
-          <details id="table">
-            <summary>Full results and standard deviations</summary>
-            <div class="table-wrap" tabindex="0" role="region" aria-label="Table II, scroll horizontally to see all controllers">
-              <table class="results-table">
-                <caption>
-                  3-D end-effector position RMSE (mm) · Paper, Table II · Lower is better
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Evaluation</th>
-                    <th scope="col">Trajectory</th>
-                    <th scope="col">Decoupled PID–IK</th>
-                    <th scope="col">Arm-kinematic MPC</th>
-                    <th scope="col" class="ours">Full-dynamics MPC (ours)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Simulation</th>
-                    <td>Ellipse</td>
-                    <td>19.31</td>
-                    <td>14.50</td>
-                    <td class="ours">2.75</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Simulation</th>
-                    <td>Vertical scan</td>
-                    <td>73.82</td>
-                    <td>5.98</td>
-                    <td class="ours">1.39</td>
-                  </tr>
-                  <tr class="group-start">
-                    <th scope="row">Hardware</th>
-                    <td>Ellipse</td>
-                    <td>Failed</td>
-                    <td>18.32 ± 0.52</td>
-                    <td class="ours">16.03 ± 0.47</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Hardware</th>
-                    <td>Vertical scan</td>
-                    <td>Failed</td>
-                    <td>19.67 ± 1.60</td>
-                    <td class="ours">15.88 ± 0.26</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="caption">
-              Hardware entries report the mean and sample standard deviation of per-flight RMSE over three flights per task and
-              controller. The decoupled PID–IK baseline failed on both hardware tasks.
+          <div class="actions">
+            <button class="download" type="button" data-download="hardware">
+              <svg class="icon" aria-hidden="true"><use href="#download" /></svg>CAD package (29.7 MB)
+            </button>
+            <a class="download" href="./static/hardware/arm.STEP" download
+              ><svg class="icon" aria-hidden="true"><use href="#download" /></svg>Arm STEP</a
+            >
+          </div>
+        </div>
+        <p class="status" data-status="hardware" role="status"></p>
+        <details>
+          <summary>Opening the models and checking the files</summary>
+          <div class="prose">
+            <p>
+              Extract the complete C1 folder and keep the original filenames together so SolidWorks can find the referenced
+              parts. Open <code>CMU-C2.SLDASM</code> for the main assembly or <code>arm.SLDASM</code> for the arm. A full
+              assembly rebuild has not been verified.
             </p>
-          </details>
-          <div class="findings">
-            <div>
-              <h3>When does coupling matter?</h3>
-              <p>
-                As arm mass ratio and tracking speed increase, the advantage over a gravity-augmented kinematic model grows.
-                Inertial and velocity-dependent terms matter most in these tests.
-              </p>
-            </div>
-            <div>
-              <h3>What if the model is imperfect?</h3>
-              <p>
-                When we perturbed the arm mass and center of mass, full-dynamics MPC held the tracking RMSE to 1.4–1.8 mm.
-                Arm-kinematic MPC reached 4.9–7.1 mm.
-              </p>
-            </div>
+            <p>
+              The STEP files cover the arm and LiDAR assembly only. The standalone arm file is identical to the arm model in the
+              archive.
+            </p>
+            <p>
+              <a href="./static/hardware/manifest.json">File manifest and checksums ↗</a> ·
+              <a href="./static/hardware/README.txt">Package notes ↗</a>
+            </p>
           </div>
-          <div id="contact" class="contact">
-            <div>
-              <h3>Regulating contact force</h3>
-              <p>
-                To maintain a 1 N push against the surface, an outer admittance loop shifts the position reference using force
-                feedback. The MPC model stays the same.
-              </p>
-              <p>
-                The paper reports <strong>0.258 N RMSE</strong> over a 9.98 s contact trial after excluding the first 2 s of
-                loading. The separate <a href="#video" data-time="127">video trial</a> reports <strong>0.277 N</strong>.
-              </p>
-            </div>
-            <figure>
-              <a href="./static/images/admittance.png" class="inspect" aria-label="Enlarge the force control diagram">
-                <img
-                  loading="lazy"
-                  width="609"
-                  height="277"
-                  src="./static/images/admittance.png"
-                  alt="An AprilTag defines a nominal target. Force feedback shifts the reference through the admittance controller."
-                />
-              </a>
-              <figcaption><span class="fig">Fig. 4</span> Force feedback and reference generation.</figcaption>
-            </figure>
-          </div>
-        </section>
-        <section id="hardware" class="section" aria-labelledby="hardware-title">
-          <p class="kicker">Hardware</p>
-          <h2 id="hardware-title">The aerial manipulator</h2>
-          <div class="platform">
-            <figure>
-              <a href="./static/images/hardware.png" class="inspect" aria-label="Enlarge the hardware drawing">
-                <img
-                  src="./static/images/hardware.png"
-                  width="744"
-                  height="423"
-                  loading="lazy"
-                  alt="The quadrotor and parallelogram arm with joints and world, body and end-effector coordinate frames."
-                />
-              </a>
-              <figcaption><span class="fig">Fig. 3</span> Mechanical layout and coordinate frames.</figcaption>
-            </figure>
-            <dl>
-              <div>
-                <dt>Arm</dt>
-                <dd>Lightweight two-DoF parallelogram</dd>
-              </div>
-              <div>
-                <dt>Computer</dt>
-                <dd>Intel Core Ultra 7 255H</dd>
-              </div>
-              <div>
-                <dt>State estimation</dt>
-                <dd>Point-LIO with onboard LiDAR, IMU and joint encoders</dd>
-              </div>
-              <div>
-                <dt>Control</dt>
-                <dd>PX4 flight controller and joint-level PD position control</dd>
-              </div>
-              <div>
-                <dt>Contact</dt>
-                <dd>End-effector force sensor and AprilTag target estimation</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="cad">
-            <div>
-              <h3>C1 mechanical designs</h3>
-              <p>40 SolidWorks parts, 5 assemblies and 2 STEP models.</p>
-            </div>
-            <div class="actions">
-              <button class="button primary" type="button" data-download="hardware">
-                <svg class="icon" aria-hidden="true"><use href="#download" /></svg>CAD package <span class="time">29.7 MB</span>
-              </button>
-              <a class="button secondary" href="./static/hardware/arm.STEP" download
-                ><svg class="icon" aria-hidden="true"><use href="#download" /></svg>Arm STEP</a
-              >
-            </div>
-          </div>
-          <p class="status" data-status="hardware" role="status"></p>
-          <details>
-            <summary>Opening the models and checking the files</summary>
-            <div class="prose">
-              <p>
-                Extract the complete C1 folder and keep the original filenames together so SolidWorks can find the referenced
-                parts. Open <code>CMU-C2.SLDASM</code> for the main assembly or <code>arm.SLDASM</code> for the arm. A full
-                assembly rebuild has not been verified.
-              </p>
-              <p>
-                The STEP files cover the arm and LiDAR assembly only. The standalone arm file is identical to the arm model in the
-                archive.
-              </p>
-              <p>
-                <a href="./static/hardware/manifest.json">File manifest and checksums ↗</a> ·
-                <a href="./static/hardware/README.txt">Package notes ↗</a>
-              </p>
-            </div>
-          </details>
-          <p class="caption">Controller code is planned for a separate release.</p>
-        </section>
-      </div>
+        </details>
+        <p class="caption">Controller code is planned for a separate release.</p>
+      </section>
     </main>
     <footer>
-      <div class="wrap">
-        <p>
-          Website adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> under
-          <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The license covers the website
-          template only.
-        </p>
-        <a class="up" href="#top">Back to top ↑</a>
-      </div>
+      <p>
+        Website adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> under
+        <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The license covers the website
+        template only.
+      </p>
+      <a class="up" href="#top">Back to top ↑</a>
     </footer>
     <dialog id="viewer" aria-label="Figure viewer">
       <div class="viewer-bar">
